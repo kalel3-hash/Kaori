@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { WhatsAppIcon } from "@/components/icons/ContactIcons";
 import { site } from "@/data/site";
 import { buildOpenGraph } from "@/lib/seo";
 
@@ -110,8 +111,11 @@ export default function SobreKaoriPage() {
 
             <Link
               href={contactHref}
-              className="rounded-md border border-olive px-6 py-3 text-sm font-medium"
+              target={site.whatsapp ? "_blank" : undefined}
+              rel={site.whatsapp ? "noopener noreferrer" : undefined}
+              className="inline-flex items-center gap-2 rounded-md border border-olive px-6 py-3 text-sm font-medium"
             >
+              {site.whatsapp && <WhatsAppIcon className="h-5 w-5" />}
               {contactLabel}
             </Link>
           </div>

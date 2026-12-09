@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import {
+  EmailIcon,
+  InstagramIcon,
+  WhatsAppIcon,
+} from "@/components/icons/ContactIcons";
 import { site } from "@/data/site";
 import { buildOpenGraph } from "@/lib/seo";
 
@@ -50,24 +55,50 @@ export default function ContactoPage() {
             Consultanos sobre productos, disponibilidad, pagos o entregas.
           </p>
 
-          {whatsappHref ? (
-            <Link
-              href={whatsappHref}
-              className="press inline-block rounded-md bg-olive px-6 py-3 text-sm font-medium text-white"
-            >
-              Escribinos por WhatsApp
-            </Link>
-          ) : (
-            <div className="rounded-xl bg-[#efe7db] p-6">
-              <p className="font-medium">
-                Estamos preparando nuestro canal de consultas
-              </p>
-              <p className="mt-2 text-sm text-neutral-600">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {whatsappHref ? (
+              <Link
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="press flex min-h-24 items-center gap-3 rounded-xl bg-olive p-5 text-sm font-medium text-white"
+              >
+                <WhatsAppIcon className="h-6 w-6 shrink-0" />
+                <span>Escribinos por WhatsApp</span>
+              </Link>
+            ) : (
+              <div className="flex min-h-24 items-center rounded-xl bg-olive p-5 text-sm text-white">
                 Muy pronto vas a poder escribirnos por WhatsApp desde esta
                 página.
-              </p>
-            </div>
-          )}
+              </div>
+            )}
+
+            <a
+              href={`mailto:${site.email}`}
+              className="flex min-h-24 items-center gap-3 rounded-xl bg-[#efe7db] p-5 text-sm text-[#2d2d2d] transition-colors hover:bg-[#e6dccb]"
+            >
+              <EmailIcon className="h-6 w-6 shrink-0 text-olive" />
+              <span className="min-w-0">
+                <span className="mb-1 block text-xs text-[#8c8b88]">Email</span>
+                <span className="break-all">{site.email}</span>
+              </span>
+            </a>
+
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-24 items-center gap-3 rounded-xl bg-[#efe7db] p-5 text-sm text-[#2d2d2d] transition-colors hover:bg-[#e6dccb]"
+            >
+              <InstagramIcon className="h-6 w-6 shrink-0 text-olive" />
+              <span>
+                <span className="mb-1 block text-xs text-[#8c8b88]">
+                  Instagram
+                </span>
+                @senderokaori
+              </span>
+            </a>
+          </div>
         </section>
 
         <section className="mt-24">

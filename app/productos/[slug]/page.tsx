@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { WhatsAppIcon } from "@/components/icons/ContactIcons";
 import ProductGallery from "@/components/product/ProductGallery";
 import ProductGrid from "@/components/product/ProductGrid";
 import { rituals } from "@/data/rituals";
@@ -134,8 +135,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
                 href={contactHref}
-                className="press inline-block rounded-md bg-olive px-6 py-3 text-sm font-medium text-white"
+                target={site.whatsapp ? "_blank" : undefined}
+                rel={site.whatsapp ? "noopener noreferrer" : undefined}
+                className="press inline-flex items-center gap-2 rounded-md bg-olive px-6 py-3 text-sm font-medium text-white"
               >
+                <WhatsAppIcon className="h-5 w-5" />
                 {buttonLabel}
               </Link>
 

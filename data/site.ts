@@ -9,11 +9,11 @@ export const site = {
   description:
     "Productos seleccionados para acompañar distintos momentos de tu rutina.",
 
-  whatsapp: "5491132261533",
+  whatsapp: "5491124634759",
 
-  instagram: "",
+  instagram: "https://www.instagram.com/senderokaori/",
 
-  email: "",
+  email: "senderokaori@gmail.com",
 
   location: "CABA y AMBA",
 

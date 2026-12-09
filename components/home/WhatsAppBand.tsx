@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WhatsAppIcon } from "@/components/icons/ContactIcons";
 import { site } from "@/data/site";
 
 export default function WhatsAppBand() {
@@ -22,8 +23,11 @@ export default function WhatsAppBand() {
 
         <Link
           href={href}
-          className="press rounded-md bg-white px-7 py-3.5 text-sm font-medium text-olive hover:bg-white/90"
+          target={site.whatsapp ? "_blank" : undefined}
+          rel={site.whatsapp ? "noopener noreferrer" : undefined}
+          className="press inline-flex items-center gap-2 rounded-md bg-white px-7 py-3.5 text-sm font-medium text-olive hover:bg-white/90"
         >
+          <WhatsAppIcon className="h-5 w-5" />
           Hablar por WhatsApp
         </Link>
       </div>

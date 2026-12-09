@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { WhatsAppIcon } from "@/components/icons/ContactIcons";
 import {
   buildComboMessage,
   calculateCombo,
@@ -210,16 +211,20 @@ export default function ComboBuilder({
             {ready ? (
               <Link
                 href={contactHref}
-                className="press block rounded-md bg-olive px-6 py-3 text-center text-sm font-medium text-white"
+                target={whatsapp ? "_blank" : undefined}
+                rel={whatsapp ? "noopener noreferrer" : undefined}
+                className="press flex w-full items-center justify-center gap-2 rounded-md bg-olive px-6 py-3 text-center text-sm font-medium text-white"
               >
+                <WhatsAppIcon className="h-5 w-5" />
                 Pedir este combo por WhatsApp
               </Link>
             ) : (
               <button
                 type="button"
                 disabled
-                className="block w-full rounded-md bg-olive px-6 py-3 text-center text-sm font-medium text-white opacity-40"
+                className="flex w-full items-center justify-center gap-2 rounded-md bg-olive px-6 py-3 text-center text-sm font-medium text-white opacity-40"
               >
+                <WhatsAppIcon className="h-5 w-5" />
                 Pedir este combo por WhatsApp
               </button>
             )}

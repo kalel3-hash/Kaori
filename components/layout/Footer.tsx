@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { navigation } from "@/config/navigation";
+import { EmailIcon, InstagramIcon } from "@/components/icons/ContactIcons";
+import { site } from "@/data/site";
 
 type FooterProps = {
   flush?: boolean;
@@ -24,6 +26,24 @@ export default function Footer({ flush = false }: FooterProps) {
             <p className="max-w-xs text-sm text-[#8c8b88]">
               Pequeños rituales para una vida más equilibrada.
             </p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-neutral-600">
+              <a
+                href={`mailto:${site.email}`}
+                className="inline-flex items-center gap-2 hover:underline"
+              >
+                <EmailIcon className="h-4 w-4 shrink-0" />
+                <span>{site.email}</span>
+              </a>
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:underline"
+              >
+                <InstagramIcon className="h-4 w-4 shrink-0" />
+                <span>Instagram</span>
+              </a>
+            </div>
           </div>
 
           <nav aria-label="Explorar">
